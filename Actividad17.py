@@ -42,3 +42,59 @@ class Playlist:
                 indice += 1
         else:
             print("La playlist esta vacía, añadele algunas canciones :).")
+
+playlist = Playlist()
+while True:
+    print("\n----------- MENU ------------")
+    print("1. Agregar cancion")
+    print("2. Insertar canción")
+    print("3. Eliminar canción por nombre")
+    print("4. Ordenar playlist")
+    print("5. Buscar canción")
+    print("6. Limpiar playlist")
+    print("7. Mostrar playlist")
+    print("8. Salir")
+
+    try:
+        opcion = int(input("Seleccione una opcion: "))
+    except ValueError:
+        print("Por favor ingrese un numero valido.")
+        continue
+
+    match opcion:
+        case 1:
+            cancion = input("Ingrese el nombre de la cancion: ")
+            playlist.agregar_cancion(cancion)
+
+        case 2:
+            try:
+                pos = int(input("Posición: "))
+                cancion = input("Ingrese el nombre de la canción: ")
+                playlist.insertar_cancion(pos, cancion)
+            except ValueError:
+                print("Posición no valida.")
+
+        case 3:
+            cancion = input("Ingrese el nombre de la cancion a eliminar: ")
+            playlist.eliminar_cancion(cancion)
+
+        case 4:
+            playlist.ordenar_canciones()
+
+        case 5:
+            cancion = input("Ingrese el nombre de la cancion a buscar: ")
+            pos = playlist.buscar_cancion(cancion)
+            print(f"'{cancion}' encontrada en la posicion {pos}.")
+
+        case 6:
+            playlist.limpiar_playlist()
+
+        case 7:
+            playlist.mostrar_playlist()
+
+        case 8:
+            print("Saliendo del programa...")
+            break
+
+        case _:
+            print("Opción no valida, intente nuevamente.")
